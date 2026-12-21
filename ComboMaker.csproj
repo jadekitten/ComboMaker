@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>ComboMaker</AssemblyName>
+    <RootNamespace>ComboMaker</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>1.0.0</Version>
+    <Product>ComboMaker</Product>
+    <Authors>Sara Drew (jadekitten)</Authors>
+    <Company>Able-Ware</Company>
+    <Copyright>© 2026 Sara Drew (jadekitten). Licensed under GPL-3.0-or-later.</Copyright>
+    <Description>Type a short abbreviation, get the full text: a free text expander for Windows</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Able-Ware brand images (title bar, Help → About & license) -->
+    <Resource Include="Assets\*.png" />
+    <!-- Full license text, shown in Help → About & license -->
+    <EmbeddedResource Include="LICENSE" LogicalName="ComboMaker.LICENSE" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Virtual Xbox 360 controller for game macros (needs the free ViGEmBus driver) -->
+    <PackageReference Include="Nefarius.ViGEm.Client" Version="1.21.256" />
+  </ItemGroup>
+
+</Project>

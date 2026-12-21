@@ -1,0 +1,105 @@
+﻿<!--
+  ComboMaker - one key does the whole move; a few letters type the whole phrase.
+  Copyright (C) 2026 Sara Drew (jadekitten)
+  SPDX-License-Identifier: GPL-3.0-or-later
+
+  This program is free software: you can redistribute it and/or modify it under the terms of the
+  GNU General Public License as published by the Free Software Foundation, either version 3 of the
+  License, or (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
+  even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+  General Public License (LICENSE file) for more details, or <https://www.gnu.org/licenses/>.
+-->
+<Window x:Class="ComboMaker.AppPickerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:ComboMaker"
+        Title="Add application" Width="560" Height="580" WindowStyle="None" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource Bg}" Foreground="{DynamicResource Text}"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13" UseLayoutRounding="True">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="60" ResizeBorderThickness="0" GlassFrameThickness="0" UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+    <Border BorderBrush="{DynamicResource Border}" BorderThickness="1">
+        <Grid Margin="22,18,22,20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Grid>
+                <StackPanel>
+                    <TextBlock Text="Choose an app" FontSize="18" FontWeight="SemiBold"/>
+                    <TextBlock Text="Pick the program you type in. The folder's app list matches it by program file name." Style="{StaticResource Muted}" Margin="0,3,0,0"/>
+                </StackPanel>
+                <Button Style="{StaticResource IconButton}" Content="&#xE8BB;" FontSize="10" HorizontalAlignment="Right" VerticalAlignment="Top"
+                        Margin="0,-6,-8,0" Click="Cancel_Click"/>
+            </Grid>
+
+            <Grid Grid.Row="1" Margin="0,16,0,10">
+                <TextBox x:Name="Search" TextChanged="Search_TextChanged" Padding="34,9,10,9" ToolTip="Filter by app name, program file or window title"/>
+                <TextBlock Text="&#xE721;" FontFamily="{StaticResource Icons}" Foreground="{DynamicResource SubText}"
+                           VerticalAlignment="Center" Margin="12,0,0,0" IsHitTestVisible="False"/>
+                <TextBlock Text="Search running apps…" Foreground="{DynamicResource Faint}" VerticalAlignment="Center" Margin="35,0,0,0"
+                           IsHitTestVisible="False" Visibility="{Binding Text, ElementName=Search, Converter={StaticResource NoValueVis}}"/>
+            </Grid>
+
+            <Border Grid.Row="2" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Border}" BorderThickness="1" CornerRadius="12" Padding="6">
+                <Grid>
+                    <ListBox x:Name="List" Style="{StaticResource PlainList}" ItemContainerStyle="{StaticResource SideItem}"
+                             MouseDoubleClick="List_DoubleClick" SelectionChanged="List_SelectionChanged">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate DataType="{x:Type local:PickEntry}">
+                                <Grid Background="Transparent" ToolTip="{Binding Tip}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="32"/>
+                                        <ColumnDefinition/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Width="32" Height="32" CornerRadius="8" Background="{DynamicResource Surface3}">
+                                        <Grid>
+                                            <TextBlock Text="&#xE737;" FontFamily="{StaticResource Icons}" Foreground="{DynamicResource SubText}"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                       Visibility="{Binding Icon, Converter={StaticResource NoValueVis}}"/>
+                                            <Image Source="{Binding Icon}" Width="20" Height="20"/>
+                                        </Grid>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock TextTrimming="CharacterEllipsis">
+                                            <Run Text="{Binding Name, Mode=OneWay}" FontWeight="SemiBold"/>
+                                            <Run Text="{Binding ExeName, Mode=OneWay}" Foreground="{DynamicResource Faint}" FontSize="11.5"/>
+                                        </TextBlock>
+                                        <TextBlock Text="{Binding Title}" FontSize="11.5" Foreground="{DynamicResource SubText}" TextTrimming="CharacterEllipsis"/>
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <TextBlock x:Name="Empty" Text="No matching windows. Open the app, or use Browse to pick its .exe."
+                               Style="{StaticResource Muted}" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"/>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Row="3" Margin="0,16,0,0">
+                <StackPanel Orientation="Horizontal">
+                    <Button Style="{StaticResource BtnBase}" Click="Browse_Click" ToolTip="Pick an app that isn't running. Apps are matched by program file name.">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE838;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center"/>
+                            <TextBlock Text="Browse for .exe…" Margin="8,0,0,0"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Style="{StaticResource GhostButton}" Click="Refresh_Click" Margin="6,0,0,0" ToolTip="Refresh list">
+                        <TextBlock Text="&#xE72C;" FontFamily="{StaticResource Icons}"/>
+                    </Button>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Style="{StaticResource GhostButton}" Content="Cancel" Click="Cancel_Click" Margin="0,0,8,0"/>
+                    <Button x:Name="AddBtn" Style="{StaticResource PrimaryButton}" Content="Add app" Click="Add_Click" IsEnabled="False" ToolTip="Add the selected app to the list"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
