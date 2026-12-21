@@ -113,7 +113,7 @@ You can also write `U`, `D`, `F` (forward), `B` (back), `UF`, `UB`, `DF`, `DB` a
 ! The preview under the inputs shows the move as arrows and how long it takes. Each step lasts the game's **Timing** (3 frames, about 50 ms, by default) unless you give it `:N`.
 " },
 
-            new HelpTopic { Id = "examples", Title = "Street Fighter II & Mortal Kombat II", Glyph = "\uE7FC", Body = @"
+            new HelpTopic { Id = "examples", Title = "Street Fighter II & MK II moves", Glyph = "\uE7FC", Body = @"
 ComboMaker includes two ready-made games. They start **off**: open **Games** (top left), pick one and switch it **On**. Move keys are the number keys along the top of the keyboard.
 ## Street Fighter II
 For Street Fighter II and its Champion Edition, Turbo and Super versions. Buttons: LP MP HP (punches) and LK MK HK (kicks).

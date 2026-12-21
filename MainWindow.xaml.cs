@@ -37,7 +37,7 @@ namespace ComboMaker
         {
             InitializeComponent();
             DataContext = _vm = vm;
-            using (var ico = IconHelper.MakeIcon(true, 64)) Icon = IconHelper.ToImageSource(ico);
+            Icon = new System.Windows.Media.Imaging.BitmapImage(new Uri("pack://application:,,,/ComboMaker;component/Assets/combomaker-badge-256.png"));
 
             CommandBindings.Add(new CommandBinding(NewPhraseCmd, (s, e) => NewPhrase()));
             CommandBindings.Add(new CommandBinding(FindCmd, (s, e) => { _vm.ShowSettings = _vm.ShowHelp = false; SearchBox.Focus(); SearchBox.SelectAll(); }));
