@@ -6,5 +6,5 @@ dist/
 *.suo
 
 # local test images (game frames are not ours to publish)
-mame-test-results.png
-screenshot-*.png
+/mame-test-results.png
+/screenshot-*.png
