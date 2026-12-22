@@ -64,6 +64,14 @@ namespace ComboMaker
             var w = new MainWindow(_vm);
             MainWindow = w;
             SetupTray();
+            // Whatever way ComboMaker goes away, take its icon out of the tray, so none is left behind.
+            SessionEnding += (s, a) => RemoveTray();
+            DispatcherUnhandledException += (s, a) => RemoveTray();
+            AppDomain.CurrentDomain.UnhandledException += (s, a) => Dispatcher.Invoke(RemoveTray);
+            AppDomain.CurrentDomain.ProcessExit += (s, a) =>
+            {
+                try { if (!Dispatcher.HasShutdownStarted) Dispatcher.Invoke(RemoveTray); } catch { }
+            };
             _vm.EngineToggled += on => UpdateTray(on, showTip: true);
             UpdateTray(_vm.EngineEnabled, showTip: false);
 
@@ -141,11 +149,24 @@ namespace ComboMaker
             ExitApp();
         }
 
+        /// <summary>
+        /// Takes the icon out of the tray. Windows leaves an icon behind (until the mouse passes over it) if the app
+        /// that made it ends without doing this, so it's called on every way out: Exit, signing out or shutting down,
+        /// and a crash.
+        /// </summary>
+        void RemoveTray()
+        {
+            var t = _tray;
+            _tray = null;
+            if (t == null) return;
+            try { t.Visible = false; t.Dispose(); } catch { }
+        }
+
         protected override void OnExit(ExitEventArgs e)
         {
             try { _vm?.SaveNow(); } catch { }
             _engine?.Dispose();
-            if (_tray != null) { _tray.Visible = false; _tray.Dispose(); }
+            RemoveTray();
             try { _mutex?.ReleaseMutex(); } catch { }
             base.OnExit(e);
         }
